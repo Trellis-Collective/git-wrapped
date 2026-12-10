@@ -1,9 +1,11 @@
 {
+  // Answers lookups for gitwrap.pages.dev (see pages/). It has no public address of its own.
   "name": "git-wrapped",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"], // fills process.env, where github.js looks for GITHUB_TOKEN
-  "assets": { "directory": "public" },
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": { "enabled": true },
   "ratelimits": [{ "name": "LOOKUPS", "namespace_id": "20260", "simple": { "limit": 15, "period": 60 } }]
 }

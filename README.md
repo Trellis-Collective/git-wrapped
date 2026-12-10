@@ -2,6 +2,8 @@
 
 Type a GitHub username and watch their 2026 play back as a Wrapped-style story, one square per day. It ends in a score out of 100, a detailed report and a share card.
 
+Live at https://gitwrap.pages.dev.
+
 ## Run it locally
 
 Needs Node 22 or later and a signed-in [GitHub CLI](https://cli.github.com). No packages to install.
@@ -31,5 +33,6 @@ npm run deploy
 | `public/index.html` | The page: story, report and share card |
 | `analyze.js` | Turns GitHub data into numbers, titles and the score |
 | `github.js` | Fetches the data from GitHub |
-| `worker.js` | Runs it on Cloudflare |
+| `pages/` | Puts the page at gitwrap.pages.dev |
+| `worker.js` | Answers lookups on Cloudflare, with a limit per visitor |
 | `server.js` | Runs it locally |

@@ -1,0 +1,7 @@
+{
+  // The public site, gitwrap.pages.dev. Lookups go to the git-wrapped Worker (../wrangler.jsonc), because Pages can't rate-limit visitors.
+  "name": "gitwrap",
+  "pages_build_output_dir": "../public",
+  "compatibility_date": "2026-12-01",
+  "services": [{ "binding": "API", "service": "git-wrapped" }]
+}

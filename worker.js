@@ -1,4 +1,4 @@
-// Cloudflare entry point. public/ is served before this runs, so only /api/:login and 404s reach it.
+// Answers /api/:login on Cloudflare. The public site in pages/ passes lookups here.
 import { respond } from './github.js';
 
 export default {

@@ -5,6 +5,6 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "deploy": "npx wrangler@4 deploy"
+    "deploy": "npx wrangler@4 deploy && npx wrangler@4 pages deploy --cwd pages --branch main"
   }
 }
