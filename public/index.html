@@ -209,6 +209,10 @@ summary:hover { color: var(--acid); }
 .ranked strong, .ranked a { font-weight: 700; color: inherit; overflow-wrap: anywhere; text-underline-offset: 4px; }
 .ranked a:hover { color: var(--acid); }
 .ranked + .note { margin-top: 18px; }
+.star { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.tile.star h2 { margin: 0; }
+.star .btn { min-height: 56px; padding: 0 22px; gap: 10px; border-color: var(--night); background: var(--night); color: var(--text); font: 400 22px/1 var(--display); text-transform: uppercase; }
+.star .btn:focus-visible { outline-color: var(--night); }
 .how { columns: 2; column-gap: 48px; } .how p { break-inside: avoid; margin-bottom: 14px; font-size: 16px; }
 
 #tip { position: fixed; z-index: 9; left: 0; top: 0; pointer-events: none; padding: 6px 10px; font-size: 15px; font-weight: 700; line-height: 1.3; background: var(--acid); color: var(--night); white-space: nowrap; }
@@ -633,6 +637,8 @@ function reportFor(d) {
       <p>Repo care checks five basics on the 12 most recently updated public repos. Profile checks whether the page is filled in. S starts at 85, A at 70, B at 55, C at 40, D at 25.</p>
       <p>Languages are weighted by this year’s commits. Famous repos are ranked by stars and count only commits and merged pull requests. These benchmarks are opinions, and public activity isn’t the same as skill.</p>
     </div>`)}
+
+    ${tile('t4 sun star', html`<h2>Like your report?</h2><a class="btn" href="https://github.com/Trellis-Collective/git-wrapped" target="_blank" rel="noopener"><span aria-hidden="true">★</span>Star on GitHub</a>`)}
   </div>`;
 }
 
