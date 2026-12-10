@@ -96,7 +96,7 @@ test('reads an achievement page and keeps only this year’s', () => {
   const page = date => `<img src="https://github.githubassets.com/assets/a.png"><img src="https://github.githubassets.com/assets/b.png"><h3>Pull Shark</h3><span class="Label achievement-tier-label x">x2</span>
     <div class="mt-1">It&#39;s <b>merged</b>.</div><div class="achievement-history-unlocked-at">First <relative-time datetime="${date}T01:00:00Z"></div>`;
   const a = parseAchievement(page('2026-02-09'));
-  assert.deepEqual(a, { name: 'Pull Shark', date: '2026-02-09', tier: 'x2', about: 'It’s merged.', image: 'https://github.githubassets.com/assets/b.png' });
+  assert.deepEqual(a, { name: 'Pull Shark', date: '2026-02-09', tier: 'x2', about: 'It’s merged.', image: '/icon/b.png' });
   const d = analyze({ ...raw(), badges: [a, parseAchievement(page('2024-02-09'))] }, null, '2026-06-01');
   assert.equal(d.achievements.length, 1);
   assert.throws(() => parseAchievement('<html>something else</html>'));

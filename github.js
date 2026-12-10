@@ -131,9 +131,18 @@ async function cached(login) {
   return data;
 }
 
-// Answers /api/:login.
+// Achievement icons come through our own address, because some browsers and networks block GitHub's image domain.
+async function icon(file) {
+  const res = await fetch(`https://github.githubassets.com/assets/${file}`, { signal: AbortSignal.timeout(10_000) }).catch(() => null);
+  if (!res?.ok) return new Response(null, { status: 404 });
+  return new Response(res.body, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=604800' } });
+}
+
+// Answers /api/:login and /icon/:file.
 export async function respond(pathname) {
   const json = (status, body) => Response.json(body, { status });
+  const file = pathname.match(/^\/icon\/([\w-]+\.png)$/)?.[1];
+  if (file) return icon(file);
   if (!pathname.startsWith('/api/')) return json(404, { error: 'Not found' });
   const login = pathname.slice(5).toLowerCase();
   if (!/^[a-z\d](?:[a-z\d-]{0,38})$/.test(login)) return json(400, { error: 'That isn’t a valid GitHub username.' });

@@ -114,7 +114,7 @@ export function parseAchievement(page) {
   if (!name || !date) throw new Error('unrecognized achievement page');
   return {
     name, date, tier: text(/achievement-tier-label[^>]*>\s*(x\d+)/) ?? null, about: text(/<div class="mt-1">([\s\S]*?)<\/div>/) ?? '',
-    image: [...page.matchAll(/<img src="(https:\/\/github\.githubassets\.com\/assets\/[\w.-]+)"/g)].at(-1)?.[1] ?? null, // highest tier comes last
+    image: [...page.matchAll(/<img src="https:\/\/github\.githubassets\.com\/assets(\/[\w-]+\.png)"/g)].map(m => '/icon' + m[1]).at(-1) ?? null, // highest tier comes last
   };
 }
 
