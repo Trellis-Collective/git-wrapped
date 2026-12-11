@@ -1,38 +1,32 @@
 # Rate my GitHub
 
-Type a GitHub username and watch their 2026 play back as a Wrapped-style story, one square per day. It ends in a score out of 100, a detailed report and a share card.
+Type a GitHub username and watch their 2026 play back, one square per day. It ends with a score out of 100, a full report and a card to share.
 
-Live at https://gitwrap.pages.dev.
+**[Try it at gitwrap.pages.dev](https://gitwrap.pages.dev)**
 
-## Run it locally
+[![The start page: a box for a GitHub username above the year 2026 drawn in green squares](screenshots/landing.png)](https://gitwrap.pages.dev)
 
-Needs Node 22 or later and a signed-in [GitHub CLI](https://cli.github.com). No packages to install.
+## Your year as a story
 
-```bash
-npm start
-```
+Every part of your year gets its own slide, and most come with a title you’ve earned.
 
-Then open http://localhost:3026. Run the tests with `npm test`.
-
-## Deploy to Cloudflare
-
-The hosted site needs its own GitHub token. Create a [classic token](https://github.com/settings/tokens/new?description=git-wrapped) with **no scopes ticked**, so it can read only public data. Paste it when this asks:
-
-```bash
-npx wrangler@4 secret put GITHUB_TOKEN
-```
-
-```bash
-npm run deploy
-```
-
-## What's where
-
-| File | What it does |
+| ![Slide: 1,287 contributions this year](screenshots/contributions.png) | ![Slide: you commit most around 5pm, titled Golden Hour Hacker](screenshots/hours.png) |
 | --- | --- |
-| `public/index.html` | The page: story, report and share card |
-| `analyze.js` | Turns GitHub data into numbers, titles and the score |
-| `github.js` | Fetches the data from GitHub |
-| `pages/` | Puts the page at gitwrap.pages.dev |
-| `worker.js` | Answers lookups on Cloudflare, with a limit per visitor |
-| `server.js` | Runs it locally |
+| ![Slide: Python led the way, titled Double Threat](screenshots/languages.png) | ![Slide: OmniRoute has your code in it, titled Big Leaguer](screenshots/famous-repo.png) |
+| ![Slide: you unlocked 5 achievements, titled Trophy Hunter](screenshots/achievements.png) | ![Slide: you’re the Serial Starter](screenshots/persona.png) |
+
+## Your full report
+
+See where your score came from, what would raise it, and how this year compares with last year.
+
+![Report: a score of 62 out of 100, a breakdown of the points and a list of ways to raise it](screenshots/report.png)
+
+It also shows the achievements you earned this year and the most famous repos you contributed to.
+
+![Report: five achievements earned in 2026 next to a ranking of the most famous repos](screenshots/highlights.png)
+
+## A card to share
+
+Save your year as a picture.
+
+<img src="screenshots/card.png" width="360" alt="Share card: a score of 62 out of 100, The Serial Starter, 1,287 contributions, 128 active days and 26 days in a row">
